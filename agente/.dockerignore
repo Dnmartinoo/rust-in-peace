@@ -1,0 +1,6 @@
+.git
+target
+*.p12
+*.pem
+*.key
+*.log

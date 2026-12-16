@@ -1,0 +1,17 @@
+[package]
+name = "agente"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+
+log = "0.4"
+fern = "0.6"
+chrono = "0.4"
+env_logger = "0.11"
+ctrlc = "3.5.2"
+simplelog = "0.12.2"
+native-tls = "0.2"

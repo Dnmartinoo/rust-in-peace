@@ -1,0 +1,12 @@
+agent.log
+archivo
+archivo2
+Cargo.lock
+Cargo.toml
+config.json
+ESTOY_VIVO
+scripts
+src
+target
+tasks
+tests

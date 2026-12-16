@@ -1,0 +1,106 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+
+    ports:
+      - "${BE_FRONTEND_PORT}:${BE_FRONTEND_PORT}"
+      - "${BE_PORT}:${BE_PORT}"
+
+    volumes:
+      - backend_data:/data
+      - ./identity.p12:/app/identity.p12:ro
+      - ./scripts:/usr/src/scripts
+      - ./scripts:/usr/src/app/scripts
+      - ./scripts:/app/scripts
+
+    env_file:
+      - .env
+
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+
+    networks:
+      orquestador_net:
+        ipv4_address: 172.29.50.10
+
+  agente_1:
+    build:
+      context: ./agente
+      dockerfile: Dockerfile.agent
+
+    environment:
+      IDENTITY_PASSWORD: ${IDENTITY_PASSWORD:?Run scripts/setup_dev.py first}
+      BE_IP: backend
+      BE_PORT: ${BE_PORT}
+      LOG_LEVEL: ${AGENT_LOG_LEVEL}
+      RECOVERY_TIMEOUT: ${AGENT_RECOVERY_TIMEOUT}
+      AGENT_IP: 172.29.50.11
+      TZ: America/Argentina/Buenos_Aires
+
+    command:
+      - bash
+      - -lc
+      - |
+        sed -i "s/\"ip\": \"0.0.0.0\"/\"ip\": \"$${AGENT_IP}\"/" /app/config.json
+        echo "Configuración efectiva de agente_1:"
+        cat /app/config.json
+        sleep 5
+        exec /usr/local/bin/agente
+
+    volumes:
+      - ./agente/scripts:/app/scripts
+      - ./agente/identity.p12:/app/identity.p12:ro
+
+    depends_on:
+      - backend
+
+    networks:
+      orquestador_net:
+        ipv4_address: 172.29.50.11
+
+  agente_2:
+    build:
+      context: ./agente
+      dockerfile: Dockerfile.agent
+
+    environment:
+      IDENTITY_PASSWORD: ${IDENTITY_PASSWORD:?Run scripts/setup_dev.py first}
+      BE_IP: backend
+      BE_PORT: ${BE_PORT}
+      LOG_LEVEL: ${AGENT_LOG_LEVEL}
+      RECOVERY_TIMEOUT: ${AGENT_RECOVERY_TIMEOUT}
+      AGENT_IP: 172.29.50.12
+      TZ: America/Argentina/Buenos_Aires
+
+    command:
+      - bash
+      - -lc
+      - |
+        sed -i "s/\"ip\": \"0.0.0.0\"/\"ip\": \"$${AGENT_IP}\"/" /app/config.json
+        echo "Configuración efectiva de agente_2:"
+        cat /app/config.json
+        sleep 5
+        exec /usr/local/bin/agente
+
+    volumes:
+      - ./agente/scripts:/app/scripts
+      - ./agente/identity.p12:/app/identity.p12:ro
+
+    depends_on:
+      - backend
+
+    networks:
+      orquestador_net:
+        ipv4_address: 172.29.50.12
+
+networks:
+  orquestador_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.29.50.0/24
+
+volumes:
+  backend_data:

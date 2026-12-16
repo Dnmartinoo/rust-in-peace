@@ -1,0 +1,12 @@
+.git
+target
+**/target
+.env
+*.pem
+*.p12
+*.key
+.local-certs
+*.db
+*.log
+.idea
+.vscode

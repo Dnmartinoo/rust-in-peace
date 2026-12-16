@@ -1,0 +1,9 @@
+{
+  "ip": "0.0.0.0", 
+  "puerto": 9997,
+  "nombre": "Agente Ejemplo",
+  "log_level": "info",
+  "backend_ip": "backend", 
+  "backend_puerto": 9999,
+  "recovery_timeout": 30
+}
