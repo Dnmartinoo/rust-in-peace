@@ -93,12 +93,6 @@ serialization/execution. Shell execution tests need a compatible Bash environmen
 The existing GitHub Actions workflow builds, tests and runs Clippy; validation
 results for this snapshot are recorded separately in the publication report.
 
-## Academic context and team contributions
+## Academic context
 
-Collaborative project for Taller de Programación, FIUBA (Universidad de Buenos
-Aires).
-
-This portfolio snapshot consolidates the team's work. Its fresh Git history does
-not establish exclusive authorship of any component. Snapshot preparation adds
-credential-free setup, dependency lockfiles and this documentation; the original
-repository remains the reference for contribution attribution.
+Team project developed for Taller de Programación at the Facultad de Ingeniería, Universidad de Buenos Aires (FIUBA).
