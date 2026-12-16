@@ -96,9 +96,7 @@ results for this snapshot are recorded separately in the publication report.
 ## Academic context and team contributions
 
 Collaborative project for Taller de Programación, FIUBA (Universidad de Buenos
-Aires). Team: Martino De Ninis, Ignacio Orona, Agustín Sauer and Daniela Gómez.
-The upstream repository records the team's individual commits:
-https://github.com/taller-1-fiuba-rust/26C1-Rust-in-Peace
+Aires).
 
 This portfolio snapshot consolidates the team's work. Its fresh Git history does
 not establish exclusive authorship of any component. Snapshot preparation adds
